@@ -1,0 +1,30 @@
+name: HelpSite docs from code
+description: List a pull request's suggested help article edits on the PR, and accept them when the code ships.
+author: HelpSite
+branding:
+  icon: book-open
+  color: blue
+
+inputs:
+  api-key:
+    description: A HelpSite API key for the site. Read only to list suggestions; read and write to accept them on ship.
+    required: true
+  site-id:
+    description: The HelpSite site id (Settings, Docs from code shows it).
+    required: true
+  production-branch:
+    description: The branch that deploys to production. A push to it ships the pull requests it contains.
+    default: main
+  on-ship:
+    description: "accept: accept each shipped PR's suggested edits. leave: list them and leave accepting to a person."
+    default: leave
+  api-base:
+    description: The HelpSite API.
+    default: https://api.helpsite.com/v1
+  github-token:
+    description: Token for commenting on pull requests.
+    default: ${{ github.token }}
+
+runs:
+  using: node20
+  main: index.js
