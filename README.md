@@ -5,6 +5,8 @@ Keep your HelpSite help center current as your app changes. Your coding agent (C
 - **On a pull request:** lists that branch's suggested edits in one comment, each linked to its review in HelpSite.
 - **On a push to your production branch:** finds the pull requests it shipped and accepts their suggested edits (`on-ship: accept`), or leaves them for a person (`on-ship: leave`). A suggestion whose article was edited in the meantime always waits for a person.
 
+The pull requests a push shipped include feature PRs inside a release PR, and the PRs that cherry-picked commits came from. A commit with no PR of its own is matched by its `(cherry picked from commit …)` line, a squash commit's `(#123)`, or a commit with the same message, author and author date in one of the 100 most recently updated merged PRs. If two different commits match, neither PR is shipped and the run log says so; accept those suggestions in HelpSite.
+
 Set it up from HelpSite: **Settings → Docs from code** creates the keys and gives you one prompt for your coding agent, which adds this workflow for you.
 
 ```yaml
